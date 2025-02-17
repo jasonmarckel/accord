@@ -9,6 +9,7 @@
 namespace Accord.Math.Geometry
 {
     using System;
+    using System.Numerics;
     using AForge;
     using AForge.Math;
 
@@ -228,7 +229,7 @@ namespace Accord.Math.Geometry
             modelPseudoInverse = v * Matrix3x3.CreateDiagonal( e.Inverse( ) ) * u.Transpose( );
 
             // computer unit vector normal to the model
-            modelNormal = v.GetColumn( e.MinIndex );
+            modelNormal = v.GetColumn( e.MinIndex() );
         }
 
         /// <summary>
@@ -310,7 +311,7 @@ namespace Accord.Math.Geometry
                 Vector3 translation1, translation2;
 
                 // calculates new epsilon values
-                Vector3 eps = ( modelVectors * rotation.GetRow( 2 ) ) / translation.Z + 1;
+                Vector3 eps = ( modelVectors * rotation.GetRow( 2 ) ) / translation.Z + Vector3.One;
                 // and new pose
                 POS( points, eps, out rotation1, out rotation2, out translation1, out translation2 );
 
@@ -350,8 +351,8 @@ namespace Accord.Math.Geometry
             Vector3 YI = new Vector3( imagePoints[1].Y, imagePoints[2].Y, imagePoints[3].Y );
 
             // calculate scale orthographic projection (SOP)
-            Vector3 imageXs = XI * eps - imagePoints[0].X;
-            Vector3 imageYs = YI * eps - imagePoints[0].Y;
+            Vector3 imageXs = XI * eps - new Vector3(imagePoints[0].X);
+            Vector3 imageYs = YI * eps - new Vector3(imagePoints[0].Y);
 
             // calculate I0 and J0 vectors
             Vector3 I0Vector = modelPseudoInverse * imageXs;
@@ -362,7 +363,7 @@ namespace Accord.Math.Geometry
             Vector3 kVector = new Vector3( );
 
             // find roots of complex number C^2
-            float j2i2dif = J0Vector.Square - I0Vector.Square;
+            float j2i2dif = J0Vector.LengthSquared() - I0Vector.LengthSquared();
             float ij = Vector3.Dot( I0Vector, J0Vector );
 
             float r = 0, theta = 0;

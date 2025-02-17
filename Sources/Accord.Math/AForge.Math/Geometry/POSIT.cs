@@ -9,6 +9,7 @@
 namespace Accord.Math.Geometry
 {
     using System;
+    using System.Numerics;
     using AForge;
     using AForge.Math;
 
@@ -185,10 +186,10 @@ namespace Accord.Math.Geometry
 
                 // calculate new epsilon values
                 Vector3 oldEps = eps;
-                eps = ( modelVectors * kVector ) / Z0 + 1;
+                eps = ( modelVectors * kVector ) / Z0 + Vector3.One;
 
                 // check if it is time to stop
-                if ( ( eps - oldEps ).Abs( ).Max < stop_epsilon )
+                if ( Vector3.Abs( eps - oldEps ).Max() < stop_epsilon )
                     break;
             }
 

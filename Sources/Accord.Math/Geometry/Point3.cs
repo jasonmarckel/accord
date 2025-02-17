@@ -23,6 +23,7 @@
 namespace Accord.Math
 {
     using System;
+    using System.Numerics;
 
 
     /// <summary>

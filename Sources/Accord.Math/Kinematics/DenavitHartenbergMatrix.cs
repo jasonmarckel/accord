@@ -26,6 +26,7 @@
 namespace Accord.Math.Kinematics
 {
     using AForge.Math;
+    using System.Numerics;
 
     /// <summary>
     ///   Denavit Hartenberg matrix (commonly referred as T).

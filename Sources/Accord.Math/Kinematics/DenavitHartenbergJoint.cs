@@ -27,6 +27,7 @@ namespace Accord.Math.Kinematics
 {
     using System;
     using System.Collections.Generic;
+    using System.Numerics;
 
 
     /// <summary>
@@ -97,7 +98,7 @@ namespace Accord.Math.Kinematics
 
             // Calculate the position of the joint as:
             // Pn = Z0 * X0 * Z1 * X1 ... Zi * Xi * P0
-            Position = Matrix4x4.Multiply(transformMatrix, referencePosition).ToVector3();
+            Position = transformMatrix.Multiply(referencePosition).ToVector3();
 
             return transformMatrix; // Return the new matrix, to pass along the chain
         }
