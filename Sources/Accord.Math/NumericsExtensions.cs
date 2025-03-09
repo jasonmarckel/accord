@@ -2,6 +2,9 @@
 
 namespace Accord.Math;
 
+/// <summary>
+///  Extension methods from Accord.Math for vector and matrix data types.
+/// </summary>
 public static class NumericsExtensions
 {
     /// <summary>
@@ -96,7 +99,7 @@ public static class NumericsExtensions
     /// </summary>
     /// 
     /// <returns>Returns 3D vector which has X/Y/Z coordinates equal to X/Y/Z coordinates
-    /// of this vector divided by <see cref="W"/>.</returns>
+    /// of this vector divided by W.</returns>
     /// 
     public static Vector3 ToVector3(this Vector4 v)
     {
